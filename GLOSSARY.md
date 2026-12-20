@@ -21,7 +21,7 @@ A **Client**'s own copy of the learner app, with its name, logo and store listin
 _Avoid_: White-label build, flavour
 
 **Learner**:
-A person who takes courses on a **Client**'s **Branded App**.
+A person who takes courses on a **Client**'s **Branded App**, whether a free sign-up or paying. A free sign-up is also a sales lead for the **Client**.
 _Avoid_: Student, user, member
 
 **Upstream**:
@@ -29,5 +29,24 @@ The open-source Frappe LMS project we build on and pull fixes and updates from.
 _Avoid_: Base, core, vendor
 
 **Enrollment**:
-A **Learner**'s access to one course on a **Client Site**, granted after they pay outside the app (sales team or web checkout). The **Branded App** only shows courses the Learner has an Enrollment in.
+A **Learner**'s access to one course on a **Client Site**. Free courses are open to any Learner; paid ones are granted after payment outside the app (sales team or web checkout).
 _Avoid_: Purchase, subscription, admission
+
+## Gamification
+
+**XP**:
+Points a **Learner** earns the first time they complete a learning action. Status only: XP is never redeemable on its own.
+_Avoid_: Points, coins, credits
+
+**Level**:
+A rank a **Learner** reaches at fixed **XP** thresholds.
+
+**Streak**:
+The number of consecutive days a **Learner** has done at least one learning action.
+
+**Streak Freeze**:
+A saved item that keeps a **Streak** alive through one missed day.
+
+**Cohort Leaderboard**:
+A weekly **XP** ranking among **Learners** in the same batch.
+_Avoid_: League (reserved for a future tiered system)
