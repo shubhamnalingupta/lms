@@ -5,3 +5,7 @@ TechieGigs already has a live app on the App Store and Play Store. The new **Bra
 ## Consequences
 
 We need the current Android signing key or Play App Signing access (an upload-key reset via Google if lost), and the cutover must carry over existing **Learner** accounts so the update doesn't log everyone out into an empty app.
+
+## Update: the listings belong to Smartowls
+
+The current app is a Smartowls white-label, and Smartowls publishes it under its own developer accounts. This ADR therefore depends on Smartowls transferring both listings to TechieGigs' own Apple and Google developer accounts, which both stores support with conditions. We request the transfer before building. If it isn't agreed by the time the app is ready to submit, we publish new listings under TechieGigs' accounts, and the old app points Learners to the new one until it is retired.
