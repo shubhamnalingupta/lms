@@ -1,0 +1,266 @@
+<title>LMS UI directions</title>
+<meta name="claude:search" content="A throwaway prototype comparing three directions for a gamified learning app: a lesson path, a daily feed and a cohort race. Flip variants with the floating bar or arrow keys, switch between two brand themes, and tap through home, course, video player, quiz, leaderboard and profile screens inside a phone frame. Resembles a mobile app mock-up or clickable wireframe.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* PROTOTYPE — throwaway. Answers "what should the gamified Branded App look like?" for the "Prototype the custom UI direction and key screens" ticket (#10). */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f7,#11151f);--ink:light-dark(#1e2433,#e8ecf3);--mute:light-dark(#5b6478,#9aa3b5);--line:light-dark(#dde2ea,#2a3142);--card:light-dark(#fff,#1a2030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{padding:24px max(5vw,16px,env(safe-area-inset-left,0px)) 120px max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:40px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+h1{font:800 clamp(30px,4vw,44px)/1.05 Poppins,sans-serif;margin:0 0 10px}
+.side p{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ctl b{width:100%;font-size:13px;color:var(--mute);font-weight:600}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,button:focus-visible{outline:3px solid #f26b21;outline-offset:2px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.why h2{font:700 20px/1.2 Poppins,sans-serif;margin:0 0 6px}
+.why ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
+.state{font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap}
+.note{font-size:13px;color:var(--mute)}
+/* phone */
+.phone{width:100%;max-width:390px;height:780px;margin:0 auto;border-radius:44px;background:#0b0e14;padding:12px;box-shadow:0 30px 60px -20px rgba(24,58,99,.45)}
+.scr{position:relative;height:100%;border-radius:34px;overflow:hidden;background:var(--b-bg);color:var(--b-ink);font-family:var(--b-body);display:flex;flex-direction:column}
+.body{flex:1;overflow-y:auto;overflow-x:hidden}
+.scr h3{font:var(--b-hw) 22px/1.15 var(--b-head);margin:0}
+.scr .sub{color:var(--b-mute);font-size:13px}
+.tabs{display:flex;border-top:1px solid var(--b-line);background:var(--b-card)}
+.tabs button{flex:1;min-height:58px;border:0;background:none;color:var(--b-mute);font:600 11px var(--b-body);display:grid;place-items:center;gap:2px;cursor:pointer;padding:6px 0}
+.tabs button[aria-current=true]{color:var(--b-pri)}
+.tabs svg{width:22px;height:22px}
+.ic{width:18px;height:18px;vertical-align:-3px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:14px;padding:6px 10px;border-radius:99px;background:var(--b-card);border:1px solid var(--b-line)}
+.fl{color:var(--b-pri)}.xp{color:var(--b-acc-d)}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:99px;background:var(--b-pri);color:#fff;font:700 16px var(--b-body);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--b-sec);border:2px solid var(--b-line)}
+.card{background:var(--b-card);border:1px solid var(--b-line);border-radius:16px;padding:16px}
+.pad{padding:16px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.bar{height:10px;border-radius:99px;background:var(--b-line);overflow:hidden}.bar i{display:block;height:100%;background:var(--b-pri);border-radius:99px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--b-body);color:#fff;flex:none}
+.back{border:0;background:none;color:var(--b-sec);font:600 15px var(--b-body);min-height:44px;cursor:pointer;padding:0}
+/* A: path */
+.path{position:relative;padding:20px 0 30px}
+.unit{margin:14px 16px 6px;padding:14px 16px;border-radius:16px;background:var(--b-sec);color:#fff}
+.unit small{opacity:.8}
+.node{display:block;width:72px;height:72px;border-radius:50%;margin:16px auto;border:0;cursor:pointer;font:800 13px var(--b-body);color:#fff;background:var(--b-pri);box-shadow:0 6px 0 var(--b-pri-d)}
+.node.done{background:var(--b-acc);color:var(--b-sec);box-shadow:0 6px 0 var(--b-acc-d)}
+.node.lock{background:var(--b-line);color:var(--b-mute);box-shadow:0 6px 0 var(--b-mute);cursor:default}
+.node.cur{outline:6px solid color-mix(in srgb,var(--b-pri) 25%,transparent)}
+/* B: feed */
+.hello{background:var(--b-sec);color:#fff;padding:20px 16px 56px;position:relative}
+.hello img{position:absolute;right:6px;bottom:-26px;height:120px;object-fit:cover;object-position:top;border-radius:12px;background:#fff}
+.ring{--p:60;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--b-pri) calc(var(--p)*1%),var(--b-line) 0);display:grid;place-items:center;flex:none}
+.ring span{width:70px;height:70px;border-radius:50%;background:var(--b-card);display:grid;place-items:center;font:800 16px var(--b-head);text-align:center;line-height:1.1}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:11px;color:var(--b-mute)}
+.week i{display:grid;place-items:center;height:30px;border-radius:50%;font-style:normal;font-weight:700;background:var(--b-line);color:var(--b-mute)}
+.week i.on{background:var(--b-pri);color:#fff}.week i.fz{background:#bfe3ff;color:#0b4a7a}
+/* C: arena */
+.arena{background:var(--b-sec);color:#fff;padding:18px 16px 20px}
+.track{position:relative;margin-top:14px}
+.lane{display:flex;align-items:center;gap:8px;height:34px}
+.lane .ln{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.18);position:relative}
+.lane .ln b{position:absolute;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--b-body);color:#fff;border:2px solid #fff}
+.lane .ln.me b{background:var(--b-pri);width:34px;height:34px}
+.lane span{width:44px;font-size:12px;text-align:right;opacity:.85}
+.seg{display:flex;gap:6px;padding:10px 12px;background:var(--b-card);border-bottom:1px solid var(--b-line)}
+.seg button{flex:1;min-height:40px;border-radius:99px;border:0;background:none;font:700 13px var(--b-body);color:var(--b-mute);cursor:pointer}
+.seg button[aria-current=true]{background:var(--b-sec);color:#fff}
+.fab{position:absolute;right:16px;bottom:16px;min-height:56px;padding:0 22px;border-radius:99px;border:0;background:var(--b-pri);color:#fff;font:800 16px var(--b-body);box-shadow:0 10px 20px -6px var(--b-pri);cursor:pointer;display:flex;align-items:center;gap:8px}
+/* player */
+.vid{position:relative;aspect-ratio:16/9;background:#0b0e14;display:grid;place-items:center;overflow:hidden}
+.vid .play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;border:0;cursor:pointer}
+.vid .wm{position:absolute;color:rgba(255,255,255,.28);font:600 12px Inter,sans-serif;transform:rotate(-14deg);pointer-events:none;white-space:nowrap}
+.vid .grad{position:absolute;inset:0;background:linear-gradient(135deg,#183a63,#0b0e14)}
+.lessons li{list-style:none;padding:12px 0;border-bottom:1px solid var(--b-line);display:flex;gap:10px;align-items:center;font-size:14px}
+.lessons{margin:0;padding:0}
+.dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:11px;font-weight:800;background:var(--b-line);color:var(--b-mute)}
+.dot.ok{background:var(--b-acc);color:var(--b-sec)}.dot.now{background:var(--b-pri);color:#fff}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;min-height:54px;padding:12px 16px;margin:10px 0;border-radius:14px;border:2px solid var(--b-line);background:var(--b-card);color:var(--b-ink);font:600 15px var(--b-body);cursor:pointer}
+.opt.right{border-color:#16a34a;background:#e9f9ef;color:#14532d}.opt.wrong{border-color:#dc2626;background:#fdecec;color:#7f1d1d}
+.toast{position:absolute;left:16px;right:16px;top:16px;padding:14px 16px;border-radius:16px;background:var(--b-acc);color:var(--b-sec);font:800 18px var(--b-head);display:flex;gap:8px;align-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);z-index:5}
+@media(prefers-reduced-motion:no-preference){.toast{animation:pop .35s ease-out}@keyframes pop{from{transform:translateY(-20px);opacity:0}}}
+/* leaderboard + profile */
+.lb li{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;margin:6px 0}
+.lb{margin:0;padding:0}
+.lb li.me{background:color-mix(in srgb,var(--b-pri) 14%,var(--b-card));border:1px solid var(--b-pri)}
+.lb .rk{width:22px;font-weight:800;color:var(--b-mute)}
+.zone{font-size:12px;color:var(--b-mute);text-align:center;margin:8px 0}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bdg{text-align:center;font-size:12px;font-weight:600}
+.bdg i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 6px;border-radius:20px;background:var(--b-acc);color:var(--b-sec);transform:rotate(45deg)}
+.bdg i svg{transform:rotate(-45deg);width:28px;height:28px}
+.bdg.off{opacity:.38}.bdg.off i{background:var(--b-line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font:800 22px var(--b-head)}
+.stats span{font-size:12px;color:var(--b-mute)}
+/* switcher (prototype chrome, not part of the design) */
+.sw{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;background:#111;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:50;max-width:calc(100vw - 32px)}
+.sw button{width:44px;height:44px;border-radius:50%;border:0;background:#2a2a2a;color:#fff;font-size:20px;cursor:pointer}
+.sw span{padding:0 12px;font:600 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+
+<div class="wrap">
+  <section class="side">
+    <h1>Three ways the app could feel</h1>
+    <p>Throwaway prototype. Same data and same game rules in each; only the structure changes. Flip variants with the black bar below (or ← →), switch the brand to check one layout fits every Client, and tap through the screens inside the phone.</p>
+    <div class="ctl" id="brands"><b>Brand</b></div>
+    <div class="ctl" id="screens"><b>Jump to screen</b></div>
+    <div class="why" id="why"></div>
+    <div class="state" id="state"></div>
+    <p class="note">Sample learner, course and cohort data. Second brand is made up to test theming. TechieGigs colours, fonts and mascot come from the TechieGigs design system.</p>
+  </section>
+  <div class="phone"><div class="scr" id="scr"></div></div>
+</div>
+<div class="sw" role="group" aria-label="Prototype variant switcher">
+  <button id="prev" aria-label="Previous variant">‹</button><span id="vlabel"></span><button id="next" aria-label="Next variant">›</button>
+</div>
+
+<script>
+{
+const brands={
+  tg:{name:'TechieGigs',mascot:'mascot.png',v:{'--b-pri':'#F26B21','--b-pri-d':'#c4520f','--b-sec':'#183A63','--b-acc':'#FFC266','--b-acc-d':'#b7791f','--b-bg':'#F2F4F7','--b-card':'#FFFFFF','--b-ink':'#1E2433','--b-mute':'#5B6478','--b-line':'#E3E7EE','--b-head':'Poppins, sans-serif','--b-body':'Inter, sans-serif','--b-hw':'700'}},
+  vj:{name:'Vidya Junction (sample Client)',mascot:null,v:{'--b-pri':'#0E7C6B','--b-pri-d':'#09574b','--b-sec':'#2B2240','--b-acc':'#FFB4A2','--b-acc-d':'#c46a55','--b-bg':'#FBF8F4','--b-card':'#FFFFFF','--b-ink':'#2B2240','--b-mute':'#6B6380','--b-line':'#ECE6DF','--b-head':'Nunito, sans-serif','--b-body':'Nunito, sans-serif','--b-hw':'900'}}
+};
+const I={
+  flame:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5 5 5.6 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.6 2.2-4.6.2 1.6 1 2.6 2 3C11 8 11.2 5 12 2z"/></svg>',
+  bolt:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  snow:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 7l16 10M20 7 4 17"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10H3z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>',
+  play:'<svg width="26" height="26" viewBox="0 0 24 24" fill="#1E2433"><path d="M8 5v14l11-7z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'
+};
+const S={variant:'A',brand:'tg',screen:'home',xp:1240,level:6,next:1500,streak:12,freezes:1,weekXp:380,goal:50,today:30,quiz:null};
+const course={title:'AI for Digital Marketing',chapters:[
+  {t:'Prompting basics',l:['What a prompt really is','Role, task, format','Fixing bad answers'],done:3},
+  {t:'ChatGPT for content',l:['Hooks that stop the scroll','Repurposing one idea 10 ways','Your brand voice prompt'],done:2},
+  {t:'Meta Ads with AI',l:['Audience research with AI','Ad copy variations','Creative testing'],done:0},
+  {t:'Measure what matters',l:['Reading Ads Manager','AI-assisted reporting'],done:0}]};
+const cohort=[['Riya S',420,'#7c3aed'],['Aarav K',380,null],['Kabir M',355,'#0891b2'],['Meera J',300,'#db2777'],['Ishaan P',260,'#65a30d'],['Sana R',190,'#ca8a04']];
+const badges=[['First lesson',1],['7-day streak',1],['10 lessons',1],['Quiz ace',1],['30-day streak',0],['Course finisher',0]];
+const V=[
+ {k:'A',name:'Learning path',why:'The course itself is the game board.',pts:['Home is a winding path of lesson nodes, like a board game; the next node pulses.','Streak and XP sit in a slim top bar; no feed, no distractions.','Best for "finish the course" motivation; weakest at showing live classes or cohort.'],tabs:[['home','Learn','book'],['board','Ranks','trophy'],['profile','Me','user']]},
+ {k:'B',name:'Daily feed',why:'A personal dashboard that answers "what do I do today?"',pts:['Mascot greeting, daily XP goal ring and the 7-day streak strip lead.','One big Continue card, then live class and a cohort snippet.','Best for mixed content (courses + live + leaderboard); closest to familiar edtech apps.'],tabs:[['home','Home','home'],['course','Courses','book'],['live','Live','live'],['profile','Me','user']]},
+ {k:'C',name:'Cohort race',why:'Competition with your batch is the front page.',pts:['Home opens on this week\'s race: you vs your batch, as runners on a track.','A floating "Play next" button jumps straight into the next lesson.','Best for energy and peer pressure; risky for learners near the bottom.'],tabs:null}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const v=()=>V.find(x=>x.k===S.variant);
+const av=(n,c)=>`<span class="av" style="background:${c||'var(--b-pri)'}">${esc(n[0])}</span>`;
+const top=()=>`<div class="row pad" style="padding-bottom:6px"><span class="pill fl">${I.flame}${S.streak}</span><span class="pill">${I.snow}${S.freezes}/2</span><span class="sp"></span><span class="pill xp">${I.bolt}${S.xp.toLocaleString('en-IN')} XP</span></div>`;
+const lvl=()=>`<div class="pad" style="padding-top:4px"><div class="row sub" style="margin-bottom:6px"><b style="color:var(--b-ink)">Level ${S.level}</b><span class="sp"></span>${S.next-S.xp} XP to level ${S.level+1}</div><div class="bar"><i style="width:${Math.round((S.xp-1000)/(S.next-1000)*100)}%"></i></div></div>`;
+const go=s=>{S.screen=s;S.quiz=null;render()};
+
+function home(){
+  if(S.variant==='A'){
+    let n=0,out=top()+lvl();
+    course.chapters.forEach((c,ci)=>{
+      out+=`<div class="unit"><small>Chapter ${ci+1}</small><h3 style="color:#fff">${esc(c.t)}</h3></div>`;
+      c.l.forEach((l,li)=>{const st=li<c.done?'done':(ci===1&&li===2?'cur':'lock');const x=[0,60,-60,40][n++%4];
+        out+=`<button class="node ${st}" style="transform:translateX(${x}px)" aria-label="${esc(l)}" data-go="${st==='lock'?'':(st==='cur'?'player':'quiz')}">${st==='done'?'✓':st==='cur'?'START':ci*3+li+1}</button>`});
+    });
+    return out;
+  }
+  if(S.variant==='B'){
+    const b=brands[S.brand];
+    return `<div class="hello"><div class="sub" style="color:#ffffffcc">Good evening</div><h3 style="color:#fff">Aarav, keep the ${S.streak}-day streak alive</h3>${b.mascot?`<img src="${b.mascot}" alt="" style="height:96px;width:94px">`:''}</div>
+    <div class="pad" style="display:grid;gap:12px;margin-top:-34px">
+      <div class="card row"><div class="ring" style="--p:${S.today/S.goal*100}"><span>${S.today}/${S.goal}<br><small class="sub">XP</small></span></div><div><b>Today's goal</b><div class="sub">One more lesson finishes it.</div><div class="row" style="margin-top:8px;gap:6px"><span class="pill fl">${I.flame}${S.streak} days</span><span class="pill">${I.snow}${S.freezes}/2</span></div></div></div>
+      <div class="card"><div class="week">${['M','T','W','T','F','S','S'].map((d,i)=>`<div>${d}<i class="${i<4?'on':i===4?'fz':''}">${i<4?'✓':i===4?'❄':''}</i></div>`).join('')}</div></div>
+      <div class="card"><div class="sub">Continue · ${esc(course.title)}</div><h3 style="margin:4px 0 10px">Your brand voice prompt</h3><div class="bar" style="margin-bottom:12px"><i style="width:45%"></i></div><button class="btn" data-go="player">Continue lesson · +20 XP</button></div>
+      <div class="card row" data-go="live" style="cursor:pointer"><span class="av" style="background:var(--b-sec)">${'L'}</span><div><b>Live: Meta Ads Q&amp;A</b><div class="sub">Today 7:30 pm · +30 XP for attending</div></div></div>
+      <div class="card" data-go="board" style="cursor:pointer"><div class="row"><b>Batch Nov '26 this week</b><span class="sp"></span><span class="sub">See all</span></div>${cohort.slice(0,3).map((p,i)=>`<div class="row" style="margin-top:10px">${av(p[0],p[2])}<span class="sp">${esc(p[0])}${p[2]?'':' (you)'}</span><b>${p[1]}</b></div>`).join('')}</div>
+    </div>`;
+  }
+  const max=cohort[0][1];
+  return `<div class="arena"><div class="row"><span class="pill fl" style="background:#ffffff18;border-color:#ffffff30">${I.flame}${S.streak}</span><span class="sp"></span><span class="pill" style="background:#ffffff18;border-color:#ffffff30;color:#fff">${I.bolt}${S.weekXp} XP this week</span></div>
+    <h3 style="color:#fff;margin-top:14px">You're 2nd in Batch Nov '26</h3><div class="sub" style="color:#ffffffbb">40 XP behind Riya · race ends Sunday 11:59 pm</div>
+    <div class="track">${cohort.map(p=>`<div class="lane"><span>${esc(p[0].split(' ')[0])}</span><div class="ln ${p[2]?'':'me'}"><b style="left:${Math.max(6,p[1]/max*94)}%;background:${p[2]||'var(--b-pri)'}">${esc(p[0][0])}</b></div></div>`).join('')}</div></div>
+    <div class="pad" style="display:grid;gap:12px;padding-bottom:90px">
+      <div class="card"><b>Weekly challenge</b><div class="sub">Batch goal: 2,500 XP together. Everyone gets a badge.</div><div class="bar" style="margin-top:10px"><i style="width:76%"></i></div><div class="sub" style="margin-top:6px">1,905 / 2,500 XP</div></div>
+      <div class="card"><div class="sub">Up next</div><b>Your brand voice prompt</b><div class="sub">Lesson 6 of 11 · +20 XP</div></div>
+      ${lvl()}
+    </div><button class="fab" data-go="player">${I.bolt} Play next</button>`;
+}
+function courseScr(){
+  return `${S.variant==='B'?'':'<div class="pad" style="padding-bottom:0"><button class="back" data-go="home">‹ Back</button></div>'}<div class="pad"><div class="sub">Course</div><h3>${esc(course.title)}</h3><div class="bar" style="margin:12px 0 4px"><i style="width:45%"></i></div><div class="sub">5 of 11 lessons · certificate at 100%</div></div>
+  <div class="pad" style="padding-top:0">${course.chapters.map((c,ci)=>`<div class="card" style="margin-bottom:10px"><b>${ci+1}. ${esc(c.t)}</b><ul class="lessons">${c.l.map((l,li)=>{const st=li<c.done?'ok':(ci===1&&li===2?'now':'');return `<li data-go="${st==='now'?'player':''}" style="${st==='now'?'cursor:pointer':''}"><span class="dot ${st}">${st==='ok'?'✓':li+1}</span><span class="sp">${esc(l)}</span>${st==='now'?'<b style="color:var(--b-pri)">Start</b>':''}</li>`}).join('')}</ul></div>`).join('')}</div>`;
+}
+function player(){
+  const wm=Array.from({length:6},(_,i)=>`<span class="wm" style="left:${(i%2)*45+5}%;top:${Math.floor(i/2)*32+8}%">aarav.k@example.com · TG-48213</span>`).join('');
+  return `<div class="pad" style="padding-bottom:8px"><button class="back" data-go="${S.variant==='A'?'home':'course'}">‹ ${esc(course.chapters[1].t)}</button></div>
+  <div class="vid"><div class="grad"></div>${wm}<button class="play" aria-label="Play">${I.play}</button></div>
+  <div class="pad"><div class="sub">Lesson 6 · 8 min</div><h3>Your brand voice prompt</h3><p class="sub" style="font-size:14px">Write one reusable prompt that makes every AI draft sound like your brand.</p>
+  <div class="card row" style="margin:14px 0"><span class="xp">${I.bolt}</span><div class="sp"><b>+20 XP</b> <span class="sub">first time you finish</span></div></div>
+  <div class="card sub" style="font-size:13px">Your email and learner ID float over the video so screen recordings can be traced. Screen capture is blocked on Android.</div>
+  <div style="margin-top:14px"><button class="btn" data-go="quiz">Mark complete · take the quiz</button></div></div>`;
+}
+const Q={q:'Which part of a prompt tells the AI how the answer should look?',o:['The role','The task','The format','The temperature'],a:2};
+function quiz(){
+  const ans=S.quiz;
+  return `${ans!=null&&ans===Q.a?`<div class="toast">${I.bolt} +40 XP · quiz ace!</div>`:''}
+  <div class="pad"><div class="row"><button class="back" data-go="player">✕</button><div class="bar sp"><i style="width:${ans==null?50:100}%"></i></div><span class="pill xp">${I.bolt}${S.xp}</span></div>
+  <div class="sub" style="margin-top:18px">Question 2 of 2</div><h3 style="margin:6px 0 10px">${esc(Q.q)}</h3>
+  ${Q.o.map((o,i)=>`<button class="opt ${ans==null?'':i===Q.a?'right':i===ans?'wrong':''}" data-ans="${i}" ${ans!=null?'disabled':''}>${esc(o)}</button>`).join('')}
+  ${ans!=null?`<p class="sub">${ans===Q.a?'Right. Format is where you ask for bullets, a table or a 3-line hook.':'Not quite: format is the part that shapes the output. Retakes earn no XP, but you keep learning.'}</p><button class="btn" data-go="home">Continue</button>`:''}</div>`;
+}
+function board(){
+  const me=cohort.findIndex(p=>!p[2]);
+  return `${S.variant==='A'?'':'<div class="pad" style="padding-bottom:0"><button class="back" data-go="home">‹ Back</button></div>'}<div class="pad"><div class="sub">Weekly · resets Monday</div><h3>Batch Nov '26</h3></div>
+  <div class="pad" style="padding-top:0"><ol class="lb">${cohort.map((p,i)=>`<li class="${i===me?'me':''}"><span class="rk">${i+1}</span>${av(p[0],p[2])}<span class="sp"><b>${esc(p[0])}</b>${i===me?'<div class="sub">You · 40 XP to 1st</div>':''}</span><b>${p[1]} XP</b></li>`).join('')}</ol>
+  <div class="zone">Top 3 get a shout-out in the batch WhatsApp group (set by your institute)</div>
+  <div class="card row" style="margin-top:10px"><div class="sp"><b>All-time</b><div class="sub">#14 of 312 learners at ${esc(brands[S.brand].name.split(' (')[0])}</div></div><span class="pill xp">${I.bolt}${S.xp.toLocaleString('en-IN')}</span></div></div>`;
+}
+function profile(){
+  return `${S.variant==='C'?'<div class="pad" style="padding-bottom:0"><button class="back" data-go="home">‹ Back</button></div>':''}<div class="pad" style="text-align:center"><span class="av" style="width:84px;height:84px;margin:0 auto 10px;font-size:32px;background:var(--b-sec)">A</span><h3>Aarav Kumar</h3><div class="sub">Level ${S.level} · Batch Nov '26</div></div>
+  <div class="pad" style="padding-top:0;display:grid;gap:14px"><div class="card stats"><div><b>${S.streak}</b><span>day streak</span></div><div><b>${S.xp.toLocaleString('en-IN')}</b><span>total XP</span></div><div><b>1</b><span>certificate</span></div></div>
+  ${lvl()}
+  <div class="card"><b>Badges</b><div class="badges" style="margin-top:14px">${badges.map(b=>`<div class="bdg ${b[1]?'':'off'}"><i>${I.star}</i>${esc(b[0])}</div>`).join('')}</div></div></div>`;
+}
+function live(){
+  return `<div class="pad"><div class="sub">Live classes</div><h3>This week</h3></div><div class="pad" style="padding-top:0;display:grid;gap:10px">${[['Meta Ads Q&A','Today 7:30 pm','Join opens 10 min before'],['Prompt clinic','Thu 6:00 pm','Bring one prompt to fix'],['Portfolio review','Sat 11:00 am','Recorded for absentees']].map((l,i)=>`<div class="card"><b>${esc(l[0])}</b><div class="sub">${esc(l[1])} · ${esc(l[2])}</div><div style="margin-top:10px">${i?'<button class="btn ghost">Remind me</button>':'<button class="btn">Join on Zoom · +30 XP</button>'}</div></div>`).join('')}</div>`;
+}
+const screens={home:['Home',home],course:['Course outline',courseScr],player:['Lesson player',player],quiz:['Quiz',quiz],board:['Leaderboard',board],profile:['Profile',profile],live:['Live classes',live]};
+
+function render(){
+  const vv=v(),b=brands[S.brand],scr=$('#scr');
+  for(const[k,val] of Object.entries(b.v))scr.style.setProperty(k,val);
+  let tabs='';
+  if(vv.tabs){const act=vv.tabs.some(t=>t[0]===S.screen)?S.screen:(S.screen==='course'&&S.variant==='A'?'home':'');tabs=`<nav class="tabs">${vv.tabs.map(t=>`<button data-go="${t[0]}" aria-current="${t[0]===act}">${I[t[2]]}${t[1]}</button>`).join('')}</nav>`}
+  const seg=S.variant==='C'&&['home','board','profile'].includes(S.screen)?`<div class="seg">${[['home','Race'],['board','Ranks'],['profile','Me']].map(t=>`<button data-go="${t[0]}" aria-current="${t[0]===S.screen}">${t[1]}</button>`).join('')}</div>`:'';
+  scr.innerHTML=`${seg}<div class="body">${screens[S.screen][1]()}</div>${tabs}`;
+  $('#vlabel').textContent=`${vv.k} · ${vv.name}`;
+  $('#why').innerHTML=`<h2>${vv.k}. ${esc(vv.name)}</h2><div>${esc(vv.why)}</div><ul>${vv.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
+  $('#brands').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===S.brand));
+  $('#screens').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===S.screen));
+  $('#state').textContent=`variant: ${vv.k} (${vv.name})\nbrand:   ${b.name}\nscreen:  ${screens[S.screen][0]}\nlearner: ${S.xp} XP · level ${S.level} · streak ${S.streak} · freezes ${S.freezes}/2${S.quiz!=null?`\nquiz:    answered ${Q.o[S.quiz]} (${S.quiz===Q.a?'+40 XP':'no XP'})`:''}`;
+  if(location.hash!=='#'+vv.k.toLowerCase())history.replaceState(null,'','#'+vv.k.toLowerCase());
+}
+$('#brands').insertAdjacentHTML('beforeend',Object.entries(brands).map(([k,b])=>`<button class="chip" data-b="${k}">${esc(b.name)}</button>`).join(''));
+$('#screens').insertAdjacentHTML('beforeend',Object.entries(screens).map(([k,s])=>`<button class="chip" data-s="${k}">${s[0]}</button>`).join(''));
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-b],[data-s],[data-go],[data-ans]');if(!t)return;
+  if(t.dataset.b){S.brand=t.dataset.b;render()}
+  else if(t.dataset.s)go(t.dataset.s);
+  else if(t.dataset.ans!=null&&S.quiz==null){S.quiz=+t.dataset.ans;if(S.quiz===Q.a){S.xp+=40;S.weekXp+=40;S.today=Math.min(S.goal,S.today+40)}render()}
+  else if(t.dataset.go)go(t.dataset.go);
+});
+const cyc=d=>{const i=V.findIndex(x=>x.k===S.variant);S.variant=V[(i+d+V.length)%V.length].k;if(S.screen==='live'&&S.variant!=='B')S.screen='home';render()};
+$('#prev').onclick=()=>cyc(-1);$('#next').onclick=()=>cyc(1);
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,[contenteditable]'))return;if(e.key==='ArrowLeft')cyc(-1);if(e.key==='ArrowRight')cyc(1)});
+const fromHash=()=>{const h=location.hash.slice(1).toUpperCase();if(V.some(x=>x.k===h))S.variant=h};
+addEventListener('hashchange',()=>{fromHash();render()});
+fromHash();render();
+}
+</script>
